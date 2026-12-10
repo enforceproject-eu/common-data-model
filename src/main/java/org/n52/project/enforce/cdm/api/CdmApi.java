@@ -7,23 +7,32 @@ package org.n52.project.enforce.cdm.api;
 
 import org.n52.project.enforce.cdm.model.Error;
 import org.n52.project.enforce.cdm.model.FeatureCollection;
-import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.lang.Nullable;
+import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.annotation.Generated;
-import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-11-11T11:21:39.342594600+01:00[Europe/Berlin]", comments = "Generator version: 7.25.0")
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import jakarta.annotation.Generated;
+
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-10T13:54:51.936644100+01:00[Europe/Berlin]", comments = "Generator version: 7.25.0")
 @Validated
 @Tag(name = "cdm", description = "the cdm API")
 public interface CdmApi {
@@ -33,7 +42,7 @@ public interface CdmApi {
      * GET /cdm_data : get data in the Common Data Model format
      * get data in the Common Data Model format
      *
-     * @param filterExpression Filter expression (propertyName=value) (optional)
+     * @param filterExpression Filter expression (propertyName&#x3D;value) (optional)
      * @return OK (status code 200)
      *         or Invalid status value (status code 400)
      *         or API key is missing or invalid (status code 401)
@@ -73,6 +82,58 @@ public interface CdmApi {
         value = CdmApi.PATH_GET_CDM_DATA,
         produces = { "application/vnd.geo+json", "application/json" }
     )
-    ResponseEntity<?> getCdmData(@Parameter(name = "filter_expression", description = "Filter expression (propertyName=value)", required = false, in = ParameterIn.QUERY) @Valid @RequestParam(value = "filter_expression", required = false) String filterExpression);
+    ResponseEntity<?> getCdmData(
+        @Parameter(name = "filter_expression", description = "Filter expression (propertyName=value)", in = ParameterIn.QUERY) @Valid @RequestParam(value = "filter_expression", required = false) @Nullable String filterExpression
+    );
+
+
+    String PATH_GET_EVIDENCE_DATA = "/evidence_data";
+    /**
+     * GET /evidence_data : get evidence data
+     * get evidence data
+     *
+     * @param path path to evidence (required)
+     * @return OK (status code 200)
+     *         or Client error (status code 400)
+     *         or API key is missing or invalid (status code 401)
+     *         or Forbidden (status code 403)
+     *         or Not Found (status code 404)
+     */
+    @Operation(
+        operationId = "getEvidenceData",
+        summary = "get evidence data",
+        description = "get evidence data",
+        tags = { "cdm", "evidence" },
+        responses = {
+            @ApiResponse(responseCode = "200", description = "OK", content = {
+                @Content(mediaType = "*/*", schema = @Schema(implementation = org.springframework.core.io.Resource.class)),
+                @Content(mediaType = "application/json")
+            }),
+            @ApiResponse(responseCode = "400", description = "Client error", content = {
+                @Content(mediaType = "/*", schema = @Schema(implementation = Error.class)),
+                @Content(mediaType = "application/json", schema = @Schema(implementation = Error.class))
+            }),
+            @ApiResponse(responseCode = "401", description = "API key is missing or invalid", content = {
+                @Content(mediaType = "/*", schema = @Schema(implementation = Error.class)),
+                @Content(mediaType = "application/json", schema = @Schema(implementation = Error.class))
+            }),
+            @ApiResponse(responseCode = "403", description = "Forbidden", content = {
+                @Content(mediaType = "/*", schema = @Schema(implementation = Error.class)),
+                @Content(mediaType = "application/json", schema = @Schema(implementation = Error.class))
+            }),
+            @ApiResponse(responseCode = "404", description = "Not Found", content = {
+                @Content(mediaType = "/*", schema = @Schema(implementation = Error.class)),
+                @Content(mediaType = "application/json", schema = @Schema(implementation = Error.class))
+            })
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.GET,
+        value = CdmApi.PATH_GET_EVIDENCE_DATA,
+        produces = { "*/*", "application/json" }
+    )
+    ResponseEntity<?> getEvidenceData(
+        @NotNull @Parameter(name = "path", description = "path to evidence", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "path", required = true) String path
+    );
 
 }

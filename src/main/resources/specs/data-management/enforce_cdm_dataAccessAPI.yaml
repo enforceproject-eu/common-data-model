@@ -61,7 +61,54 @@ paths:
             application/json:
               schema:
                   $ref: '#/components/schemas/Error'
- 
+  /evidence_data:
+    get:
+      tags:
+        - cdm
+        - evidence
+      summary: get evidence data
+      description:  get evidence data
+      operationId: getEvidenceData
+      parameters:
+        - name: path
+          in: query
+          description: path to evidence
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                 type: string
+                 format: binary
+        "400":
+          description: Client error
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/Error'
+        "401":
+          description: API key is missing or invalid
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/Error'
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/Error'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/Error'
+                  
 components:
     schemas:
        FeatureCollection:
