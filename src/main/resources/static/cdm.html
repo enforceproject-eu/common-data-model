@@ -12,6 +12,9 @@
 <link href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
 	rel="stylesheet" />
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+<script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster-src.js"></script>
 
 <style>
 html, body {
@@ -98,12 +101,16 @@ img.half {
                 const response = await fetch(`${GEOSERVER_URL}?${params}`);
                 const features = await response.json();
 
+        		var markers = L.markerClusterGroup();
+
                 if (!!this.featureLayer) {
                     this.map.removeLayer(this.featureLayer);
                 }
                 
                 this.featureLayer = L.geoJSON(features, {
                     onEachFeature: (feature, layer) => {
+                        var title= "feature";
+                		var marker = L.marker(new L.LatLng(feature.geometry.coordinates[1], feature.geometry.coordinates[0]), { title: title });
                         var content = "<h1>Observation: " + feature.properties.observation_type + "</h1></br>";
         			    content = content.concat("<h2>Observed at: " + feature.properties.observation_time + "<h2/>" + "</br>");
         			    if(feature.properties.evidence_id){
@@ -111,10 +118,12 @@ img.half {
         			    }
                         var customPopup = content;
 					    layer.bindPopup(customPopup);
+					    marker.bindPopup(customPopup);
+            			markers.addLayer(marker);
                     }
                 
-                }).addTo(this.map);
-
+                });
+                markers.addTo(this.map);
             }
 
         }
@@ -129,7 +138,7 @@ img.half {
 		<div class="header"
 			style="height: 102px; overflow: visible; top: 0px;"></div>
 	</header>
-	<a href="../">back</a>
+	<a href="./">back</a>
 	<h1>ENFORCE Data</h1>
 	<div id="map"></div>
 </body>
